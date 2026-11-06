@@ -51,22 +51,26 @@ Figures and maps are exported to outputs/figures/ and outputs/maps/.
 
 Spatial Analysis
 
-The spatial join is in notebooks/midterm_visuals.ipynb, using gpd.sjoin() to match Muni stops to Census tracts for a tract income comparison.
-
-The Census processing notebook also uses gpd.overlay() with 400 meter stop buffers to estimate surrounding demographics.
-
-Both spatial operations use EPSG:32610 (UTM Zone 10N).
+The spatial join is in notebooks/midterm_visuals.ipynb, using gpd.sjoin() to match Muni stops to Census tracts for a tract income comparison. Spatial operations use EPSG:32610 (UTM Zone 10N).
 
 Repository Structure
 
-data/ — Raw GTFS data and processed CSVs
+data/ — Raw GTFS data and processed datasets
 
-notebooks/ — Data processing and visualization notebooks
+notebooks/ — Data cleaning, processing, and visualization notebooks
 
-src/utils.py — Reusable helper functions
+data_pipeline.ipynb — Runs the processing notebooks in order
 
-outputs/ — Exported maps and figures
+midterm_visuals.ipynb — Creates charts and maps, including the spatial join
 
-requirements.txt — Python dependencies
+src/ — Reusable Python functions
 
-Large datasets excluded from GitHub are provided separately in the submission ZIP.
+visualizations/figures/ — Saved charts
+
+visualizations/maps/ — Saved maps
+
+README.md — Instructions for running the project
+
+requirements.txt — Python packages needed to run the code
+
+Large datasets are included in the submission ZIP instead of GitHub.
