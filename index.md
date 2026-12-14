@@ -86,8 +86,7 @@ Potential equity hotspots were identified as stops within both the top quarter o
 
 It is interesting to see how these hotspots appear concentrated around Downtown and Market Street, despite extensive transit coverage. Higher transit activity, congestion, and route characteristics may partly explain this pattern though.
 
-Overall, our findings show potential transportation equity concerns, but do not establish causation or directly measure individual passenger experiences.
-
+Overall, household vehicle access shows a clearer relationship with MUNI delay frequency than neighborhood income. Areas with lower household vehicle access experience more frequent substantial delays across all four time periods, as well as longer average positive delays. However, these disparities diminish when examining more extreme delays. The geographic concentration of potential equity hotspots suggests that transit reliability improvements along Downtown and Market Street corridors may need further investigation. These findings show potential transportation equity concerns but do not establish causation or measure individual riders' experiences.
 **Data sources for Figures 1–8:** 511 historical transit data (March 2025 weekdays) and, where applicable, 2024 ACS five-year estimates.
 
 ## Limitations and Future Work
