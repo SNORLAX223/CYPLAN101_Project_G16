@@ -45,13 +45,13 @@ Processed CSVs are saved in data/processed/.
 
 2. Generate visualizations
 
-Open notebooks/midterm_visuals.ipynb and select Kernel → Restart & Run All.
+Open notebooks/final_analysis.ipynb and select Kernel → Restart & Run All.
 
 Figures and maps are exported to outputs/figures/ and outputs/maps/.
 
 Spatial Analysis
 
-The spatial join is in notebooks/midterm_visuals.ipynb, using gpd.sjoin() to match Muni stops to Census tracts for a tract income comparison. Spatial operations use EPSG:32610 (UTM Zone 10N).
+The spatial join is in notebooks/final_analysis.ipynb, using gpd.sjoin() to match Muni stops to Census tracts for a tract income comparison. Spatial operations use EPSG:32610 (UTM Zone 10N).
 
 Repository Structure
 
@@ -61,7 +61,7 @@ notebooks/ — Data cleaning, processing, and visualization notebooks
 
 data_pipeline.ipynb — Runs the processing notebooks in order
 
-midterm_visuals.ipynb — Creates charts and maps, including the spatial join
+final_analysis.ipynb — Creates charts and maps needed for analysis
 
 src/ — Reusable Python functions
 
