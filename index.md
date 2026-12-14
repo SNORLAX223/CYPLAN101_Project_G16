@@ -40,7 +40,7 @@ Substantial delays, defined as segment travel times exceeding scheduled travel t
 
 ### Household Income
 
-While average segment delays showed no clear relationship with income, substantial delay frequency revealed a modest difference. The lowest-income group experienced substantial delays in 6.30% of observations, compared to 5.62% in the highest-income group. However, delay frequencies nearly converged during the PM peak.
+While average segment delays showed no clear relationship with income, substantial delay frequency showed a difference. The lowest-income group experienced substantial delays in 6.30% of observations, compared to 5.62% in the highest-income group. However, delay frequencies nearly converged during the PM peak.
 
 ![Income and delay frequency](visualizations/figures/income_delay_frequency.png)
 
@@ -60,21 +60,21 @@ A more pronounced pattern emerged when examining household vehicle access. Subst
 
 ![Vehicle access and delay frequency](visualizations/figures/vehicle_access_by_period_line.png)
 
-*Figure 5. Substantial delay frequency by household vehicle access. The line chart highlights the consistent ordering of groups throughout the day.*
+*Figure 5. Substantial delay frequency by household vehicle access. The line chart shows the consistent ordering of groups throughout the day.*
 
 ### Delay Frequency and Severity
 
-Our sensitivity analysis revealed that the relative difference decreased from 52.56% at the 30-second threshold to 7.95% at the 120-second threshold. This suggests that the observed disparity is more pronounced at shorter delay thresholds.
+Our sensitivity analysis showed that the relative difference decreased from 52.56% at the 30-second threshold to 7.95% at the 120-second threshold. This may mean that the observed disparity is more pronounced at shorter delay thresholds.
 
 ![Delay threshold sensitivity](visualizations/figures/delay_threshold_sensitivity.png)
 
-*Figure 6. Delay frequency across alternative thresholds. The line chart illustrates how differences between vehicle-access groups narrow as the threshold increases.*
+*Figure 6. Delay frequency across alternative thresholds. The line chart shows how differences between vehicle-access groups narrow as the threshold increases.*
 
 Average positive delays were also longer in the highest household-without-vehicles group (39.55 seconds) than in the lowest group (32.22 seconds).
 
 ![Delay severity](visualizations/figures/delay_severity.png)
 
-*Figure 7. Average positive delay by household vehicle access. A bar chart provides a direct comparison of delay severity.*
+*Figure 7. Average positive delay by household vehicle access. A bar chart gives a direct comparison of delay severity.*
 
 ### Geographic Patterns and Transportation Equity
 
@@ -84,9 +84,9 @@ Potential equity hotspots were identified as stops within both the top quarter o
 
 *Figure 8. Potential transportation equity hotspots during the PM peak. The map highlights locations where frequent delays overlap with lower household vehicle access.*
 
-Interestingly, these hotspots appear concentrated around Downtown and Market Street, despite extensive transit coverage. Higher transit activity, congestion, and route characteristics may partly explain this pattern.
+It is interesting to see how these hotspots appear concentrated around Downtown and Market Street, despite extensive transit coverage. Higher transit activity, congestion, and route characteristics may partly explain this pattern though.
 
-Overall, our findings highlight potential transportation equity concerns, but do not establish causation or directly measure individual passenger experiences.
+Overall, our findings show potential transportation equity concerns, but do not establish causation or directly measure individual passenger experiences.
 
 **Data sources for Figures 1–8:** 511 historical transit data (March 2025 weekdays) and, where applicable, 2024 ACS five-year estimates.
 
