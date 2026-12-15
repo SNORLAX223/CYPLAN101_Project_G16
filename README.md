@@ -1,76 +1,167 @@
-CY PLAN 101 — Group 16: Muni Reliability Analysis
+# CY PLAN 101 — Group 16 | Track B
+## San Francisco Muni Reliability Analysis
 
-This project analyzes Muni schedule reliability in San Francisco using March 2025 weekday transit observations and 2024 ACS Census data.
+### Project Overview
 
-Setup
+This project examines Muni schedule reliability in San Francisco using March 2025 weekday transit observations and 2024 American Community Survey (ACS) data.
 
-1. Install the required Python packages
+By integrating transit performance with spatial and demographic data, the analysis explores relationships between transit delays, time of day, household income, vehicle access, and transit dependence.
+
+## 1. Data Sources
+
+| Source | Description |
+|---|---|
+| [511 SF Bay Transit Data](https://511.org/open-data) | March 2025 historical GTFS transit observations |
+| [2024 ACS 5-Year Census API](https://api.census.gov/data/2024/acs/acs5.html) | San Francisco Census tract demographics |
+| U.S. Census Bureau Geographic Data | Census tract boundaries for spatial analysis |
+
+The historical GTFS feed uses the parameters `operator_id=RG` and `historic=2025-03-so`.
+
+Large datasets are provided in the submission ZIP file and are excluded from the GitHub repository.
+
+## 2. Setup and Installation
+
+### 2.1 Clone the Repository
+
+```bash
+git clone https://github.com/SNORLAX223/CYPLAN101_Project_G16.git
+cd CYPLAN101_Project_G16
+```
+
+### 2.2 Install Dependencies
 
 From the project root, run:
 
+```bash
 pip install -r requirements.txt
+```
 
-2. Set up the data
+### 2.3 Prepare the Data
 
-The project uses:
+Extract the supplied GTFS files into:
 
-511 SF Bay Transit Data — historical GTFS feed (operator_id=RG, historic=2025-03-so).
+```text
+data/march_2025_gtfs/
+```
 
-2024 ACS 5-Year Census API — San Francisco Census tract demographics.
+### 2.4 Configure API Keys
 
-Place the supplied GTFS files in data/march_2025_gtfs/.
+Create a `.env` file in the project root with the following variables:
 
-Create a .env file in the project root containing:
-
+```env
 API_KEY=your_511_api_key
 CENSUS_API_KEY=your_census_api_key
+```
 
-API keys are required for downloads and should not be committed to GitHub.
+API keys can be obtained from:
 
-Running the Analysis
+- [511 SF Bay Open Data](https://511.org/open-data)
+- [U.S. Census API Key Registration](https://api.census.gov/data/key_signup.html)
 
-1. Process the data
+The `.env` file and local data directory are excluded from version control through `.gitignore`.
 
-Open notebooks/data_pipeline.ipynb and select Kernel → Restart & Run All.
+**Do not commit API credentials to GitHub.**
 
-This notebook runs the following files in order:
+## 3. Running the Analysis
 
-data_exploration.ipynb — Clean GTFS observations.
+### 3.1 Run the Complete Pipeline
 
-census_data_exploration.ipynb — Process Census data and stop catchments.
+Open `main.ipynb` in the project root and select **Kernel → Restart & Run All**.
 
-combined_dataframe.ipynb — Aggregate Muni delays and combine demographic estimates.
+The main notebook serves as the single entry point for the entire project and performs the following steps:
 
-Processed CSVs are saved in data/processed/.
+1. Load historical GTFS transit observations.
+2. Clean transit data and calculate stop-to-stop delays.
+3. Retrieve and process Census demographic data.
+4. Construct 400-meter stop catchment areas.
+5. Aggregate transit delay metrics and integrate demographic estimates.
+6. Perform statistical and spatial analyses.
+7. Generate static charts and interactive HTML maps.
 
-2. Generate visualizations
+### 3.2 Supporting Notebooks
 
-Open notebooks/midterm_visuals.ipynb and select Kernel → Restart & Run All.
+| Notebook | Description |
+|---|---|
+| `data_exploration.ipynb` | Preliminary transit data exploration |
+| `census_data_exploration.ipynb` | Preliminary demographic and catchment analysis |
+| `data_pipeline.ipynb` | Original midterm data processing workflow |
+| `combined_dataframe.ipynb` | Aggregation and integration of transit and demographic data |
+| `final_analysis.ipynb` | Final analysis and visualization generation |
 
-Figures and maps are exported to outputs/figures/ and outputs/maps/.
+The main notebook automatically executes the required analysis notebooks. No supporting notebooks need to be executed manually.
 
-Spatial Analysis
+### 3.3 Generated Outputs
 
-The spatial join is in notebooks/midterm_visuals.ipynb, using gpd.sjoin() to match Muni stops to Census tracts for a tract income comparison. Spatial operations use EPSG:32610 (UTM Zone 10N).
+All generated datasets and visualizations are saved using relative paths:
 
-Repository Structure
+- `data/processed/` — Cleaned and aggregated datasets
+- `visualizations/figures/` — Static charts and statistical visualizations
+- `visualizations/maps/` — Interactive HTML maps
 
-data/ — Raw GTFS data and processed datasets
+## 4. Spatial Analysis
 
-notebooks/ — Data cleaning, processing, and visualization notebooks
+Spatial analysis is conducted using GeoPandas to examine the geographic relationship between Muni reliability and neighborhood demographics.
 
-data_pipeline.ipynb — Runs the processing notebooks in order
+| Component | Method |
+|---|---|
+| Coordinate reference system | EPSG:32610 — UTM Zone 10N |
+| Stop catchment radius | 400 meters |
+| Demographic estimation | Area-weighted Census tract intersection |
+| Spatial join | `gpd.sjoin()` |
+| Geographic units | Muni stops and Census tracts |
 
-midterm_visuals.ipynb — Creates charts and maps, including the spatial join
+The analysis incorporates median household income, household vehicle access, and public transit commuting characteristics to examine potential disparities in transit reliability.
 
-src/ — Reusable Python functions
+## 5. Repository Structure
 
-visualizations/figures/ — Saved charts
+```text
+CYPLAN101_Project_G16/
+├── notebooks/
+│   ├── data_pipeline.ipynb
+│   ├── data_exploration.ipynb
+│   ├── census_data_exploration.ipynb
+│   ├── combined_dataframe.ipynb
+│   └── final_analysis.ipynb
+│
+├── src/
+│   └── __init__.py
+│
+├── visualizations/
+│   ├── figures/
+│   └── maps/
+│
+├── data/                       # Local data, excluded from GitHub
+│   ├── march_2025_gtfs/
+│   └── processed/
+│
+├── main.ipynb
+├── Group_16_midterm.pdf
+├── index.md
+├── requirements.txt
+├── .gitignore
+└── README.md
+```
 
-visualizations/maps/ — Saved maps
+## 6. Project Materials
 
-README.md — Instructions for running the project
+| Resource | Description |
+|---|---|
+| [Project Website](https://snorlax223.github.io/CYPLAN101_Project_G16/) | Project narrative and analysis |
+| [Midterm Report](Group_16_midterm.pdf) | Preliminary research and methodology |
+| [Main Notebook](main.ipynb) | Consolidated data processing |
+| [Final Analysis](notebooks/final_analysis.ipynb) | Final analysis and visualizations |
+| [Figures](visualizations/figures/) | Exported charts |
+| [Maps](visualizations/maps/) | Exported geographic visualizations |
 
-requirements.txt — Python packages needed to run the code
+## 7. Contributors
 
-Large datasets are included in the submission ZIP instead of GitHub.
+**CY PLAN 101 — Group 16**
+
+- [SNORLAX223](https://github.com/SNORLAX223)
+- [johnlukegonzalesberkeley](https://github.com/johnlukegonzalesberkeley)
+- [thtjs0076](https://github.com/thtjs0076)
+- [yuhuan130](https://github.com/yuhuan130)
+
+---
+
+University of California, Berkeley | CY PLAN 101 | Group 16

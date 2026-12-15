@@ -3,6 +3,7 @@
 #Data
 data/raw/
 data/processed/
+data/
 # PyCharm
 .idea/ 
 
@@ -13,7 +14,7 @@ __pycache__/
 
 # Large downloaded GTFS data
 /data/march_2025_gtfs.zip
-/data/march_2025_gtfs/
+/data/raw/march_2025_gtfs/
 
 
 # Jupyter and macOS clutter
