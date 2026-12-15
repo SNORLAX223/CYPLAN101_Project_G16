@@ -46,6 +46,7 @@ We then filtered to March 2025 weekdays (removing ~28.4% of Muni rows), dropped 
 
 We dropped 2 rows where from_stop_id did not match the prior row's to_stop_id, required positive observed and scheduled segment times (obs_seg_s > 0, sched_seg_s > 0), and excluded extreme deviations (|delay_s| > 1,800 seconds, under 1% of candidate segments). Removing overnight segments outside our four daytime windows—AM peak (6–9 AM), midday (9 AM–3 PM), PM peak (3–7 PM), and evening (7–10 PM)—dropped roughly 13% of segments (748,014 before outlier filtering) and left 4,820,690 clean segments (944,799 AM peak, 1,863,512 midday, 1,272,828 PM peak, and 739,551 evening). Because observed timestamps are complete, missingness is unlikely to reflect GPS dropouts along specific corridors; trimming |delay_s| > 1,800 isolates recurring weekday performance from feed errors and major disruptions, though it slightly compresses both tails and can understate average delay during severe incidents.
 
+There are many types of dark data to apply to our analysis. For Type 1, including missing scheduled timestamps and unavailable census income estimates, which may underrepresent certain locations. Type 3 shows up from restricting observations to weekdays and excluding overnight service and extreme delays which may potentially understate large disruptions. Type 5 shows up through the unavailability of passenger level demographics and ridership counts which prevents us from seeing who exactly experiences delays. Types 7 and 15 limit the generalizability of our analysis further than March 2025 due to seasonal variation or changes in service.
 ### Neighborhood Information
 
 Our second source is the 2024 American Community Survey (ACS) five-year estimates for San Francisco County, covering median household income, total and zero-vehicle households, and total and transit-commuting workers. We converted Census negative sentinel codes to NaN, replaced zero denominators with Nan when computing shares, and flagged top-coded tracts (median_household_income >= 250001).
@@ -58,7 +59,7 @@ Leaving these 8 stops (under 0.25% of the total) as NaN avoids fabricated values
 
 We treated each segment, the stretch between two back-to-back stops on single weekday trip, as one observation. For every segment, delay is just the observed travel time minus the scheduled travel time. We sorted segments into four parts of the day based on when they started: AM peak (6–9 AM), midday (9 AM–3 PM), PM peak (3–7 PM), and evening (7–10 PM).
 
-We counted the segment as "substantial delay" if it ran at least 60 seconds slower than scheduled. Delay frequency is the percent of segment trips that crossed that line. Because 60 seconds is a judgment call, we reran the numbers at 30 and 120 seconds to see if the patterns held up. To measure how bad delays were, we also looked at average positive delay, where segments that ran on time or early count as zero.
+We counted the segment as "substantial delay" if it ran at least 60 seconds slower than scheduled. Delay frequency is the percent of segment trips that crossed that line. Because 60 seconds is a judgment call, we reran the numbers at 30 and 120 seconds to see if the patterns held up. To measure delay severity, we calculated the average positive delay among segments that took longer than scheduled.
 
 Next, we grouped segments by route, direction, start stop, end stop, and time period. For each group we calculated how many trips we had, how many days they covered, the mean, median, and 90th-percentile delay, and how many trips went over each threshold. For the maps and neighborhood comparisons, we rolled these results up to the stop where each segment starts.
 
@@ -159,7 +160,7 @@ All file paths are relative to the project root. The [README](https://github.com
 
 ## AI Disclosure
 
-Used AI to combine the data exploration notebooks into main.ipynb
+Generative AI was used to assist with Python syntax, code generation, and debugging. Each group member was responsible for reviewing, understanding, and verifying the generated code to ensure the accuracy of our analysis and results. We also used AI to combine the data exploration notebooks into main.ipynb. 
 
 ## References
 
