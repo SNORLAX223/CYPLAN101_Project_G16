@@ -10,12 +10,30 @@ title: Where MUNI Loses Time
 
 ## Introduction
 
-Add introduction and research question here.
+The San Francisco Municipal Railway, or Muni, is the primary public transit system within the city. It operates bus routes, a light rail system, cable car lines, and a street car line. When service runs slower expected, every trip becomes less reliable, and users run the risk of arriving late for school, work, and special events. 
+
+The people most affected are riders with the fewest alternatives. Individuals without a car cannot easily switch to driving, and workers with a set work schedule cannot afford to be late.
+
+With Muni facing annual deficits of over $300 million, there is real concern of where and how to spend any new revenue, affecting the reliability of certain stops in areas where this reliability affects people's livelihood. This is seen through Muni Forward, wit ha focus on speed, reliability, and safety. The goal is to showcase to Muni service planners and other important figures which specific areas need the most support in increasing reliability. It also points out a possibly equity problem, highlighting whether the longest delays fall in neighborhoods with lower incomes/fewer cars.
+
+## Research Question
+Where does Muni lose time and who is most affected? Which segments of Muni service in San Francisco run slower than scheduled on weekdays in March 2025, how does that vary across four times of day, and are delays larger near transit-dependent neighborhoods (those with lower incomes, fewer cars, or a higher share of transit commuters)?
+
+We study weekday Muni bus and light-rail service in San Francisco during March 2025, using the segment between two consecutive stops as our unit and comparing four times of day. Neighborhood data describe the residents near a stop, not the riders on board, so they show where reliability problems may matter most but not who was affected.
+
+## Scale
+We measured neighborhoods with 2024 census tracts and a 400m circle around each stop, averaging tract values by the share of each tract inside the circle and compared it with March 2025 Muni data. Changing the groups, circle radius, or time cutoffs. With different scales and/or boundaries, the outcome could change which areas look most affected, and the relationship between delay and income could strengthen or weaken.
 
 ## Data Sources and Cleaning
 
-Add data sources, cleaning decisions, and dark data analysis here.
+### Sources
 
+The first data source we use is the 511 SF Bay historical transit feed for March 2025. We use stop_observations.txt, which gives scheduled and observed arrival and departure times for each Muni stop visit, and stops.txt for stop locations. The second is the 2024 American Community Survey (ACS)
+five-year estimates for San Francisco census tracts: median household income, the percentage of households without a vehicle, and the percentage of workers who commute by public transit. Tract boundaries came from pygris.
+
+### Muni cleaning
+
+We worked with segments, which we define as the period between two consecutive stops on the same trip, where a segment's delay is its observed minus scheduled travel time. We first kept only Muni rows, removing about 55% of the data discussing other operators. We then  removed 28.4% of the data to only include March 2025 weekdays, because weekend service follows different schedules and one month of weekdays keeps conditions comparable.
 ## Methods
 
 Add methodology, spatial joins, aggregation, and CRS here.
