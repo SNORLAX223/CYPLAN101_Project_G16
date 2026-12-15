@@ -56,15 +56,16 @@ Leaving these 8 stops (under 0.25% of the total) as NaN avoids fabricated values
  
 ## Methods
 
-#Unit of analysis. Each observation is one Muni segment, the trip between two consecutive stops, on one weekday trip in March 2025. For each segment we calculated delay as observed travel time minus scheduled travel time (delay_s = obs_seg_s - sched_seg_s). We assigned every segment to one of four time periods based on its departure time: AM peak (6–9 AM), midday (9 AM–3 PM), PM peak (3–7 PM), and evening (7–10 PM).
+We treated each segment, the stretch between two back-to-back stops on single weekday trip, as one observation. For every segment, delay is just the observed travel time minus the scheduled travel time. We sorted segments into four parts of the day based on when they started: AM peak (6–9 AM), midday (9 AM–3 PM), PM peak (3–7 PM), and evening (7–10 PM).
 
-#Reliability measures. A segment counts as having a substantial delay if it ran at least 60 seconds slower than scheduled. Delay frequency is the share of segment observations that meet this threshold. To check how sensitive our results are to this cutoff, we repeated the analysis at 30 and 120 seconds. We also measured delay severity as the average positive delay, where segments that ran early or on time count as zero.
+We counted the segment as "substantial delay" if it ran at least 60 seconds slower than scheduled. Delay frequency is the percent of segment trips that crossed that line. Because 60 seconds is a judgment call, we reran the numbers at 30 and 120 seconds to see if the patterns held up. To measure how bad delays were, we also looked at average positive delay, where segments that ran on time or early count as zero.
 
-#Aggregation. We grouped segments by route, direction, from-stop, to-stop, and time period. For each group we calculated the number of observations, the number of service days, the mean and median delay, the 90th-percentile delay, and the counts above each threshold. For maps and neighborhood comparisons, we then aggregated these results to the departure stop (from_stop_id) for each time period.
+Next, we grouped segments by route, direction, start stop, end stop, and time period. For each group we calculated how many trips we had, how many days they covered, the mean, median, and 90th-percentile delay, and how many trips went over each threshold. For the maps and neighborhood comparisons, we rolled these results up to the stop where each segment starts.
 
-#Spatial joins and CRS. We projected stops and 2024 census tracts to EPSG:32610 (UTM Zone 10N) so that distances and areas are measured in meters. Around each stop we drew a 400-meter buffer and intersected it with the tracts. Each tract's household and worker counts were weighted by the share of the tract's area that falls inside the buffer. This produced stop-level estimates of median household income, the percent of households without a vehicle, and the percent of workers who commute by transit.
+To connect stops to neighborhoods, we projected everything to UTM Zone 10N (EPSG:32610) so distances would be in meters, then drew a 400 m circle around each stop. Each census tract that overlapped a circle contributed based on how much of its area fell inside it. This gave each stop an estimated median income, share of households without a car, and share of workers who take transit to work.
 
-#Group comparisons. We split stops into terciles (Low / Medium / High) by buffer-weighted median household income and, separately, by the share of households without a vehicle. We then compared delay frequency and severity across these groups for each time period. Equity hotspots are stops that fall in both the top quarter of PM-peak delay frequency and the highest tercile of households without a vehicle. These comparisons are descriptive. We did not fit a causal or regression model.
+Finally, we split stops into three equal-sized groups (low, medium, high) twice: once by income and once by the share of households without a car. Then we compared delay frequency and severity across those groups for each time period. We labeled a stop an "equity hotspot" if it was in the top 25% for PM peak delay frequency and in the highest third for households without a car. These comparisons are descriptive. We didn't run a regression or try to prove cause and effect.
+
 ## Results and Analysis
 
 ### Temporal Delay Patterns
@@ -136,11 +137,25 @@ Overall, household vehicle access shows a clearer relationship with MUNI delay f
 
 ## Limitations and Future Work
 
-Add limitations and future research questions here.
+- **One month of data** We only looked at weekdays in March 2025, so our results might not carry over to weekends, other times of year,or service changes made after that
+- **Neighbors aren't necessarily riders** Census data tells us about the people who live near a stop, not the people actually on the bus. A stop in a low-car area could mostly serve commuters coming from somewhere else, so our equity findings are about places, not individual riders
+- **Our choices shape the results** The 400 m circle, the assumption that people are spread evenly across each tract, and the three-group split were all our choices. A different radius or different groups could shift which areas look the most affected
+- **Delay depends on the schedule** We measured delay against the schedule. If a segment's schedule already builds in extra time, a slow trip can still look on time. Dropping trips that were off by more than 30 minutes also may have removed some real breakdowns
+- **Other factors overlap** Many of the low-car-access stops are Downtown and along Market Street, which are also the most congested parts of the city and have lots of routes and stops. Some of the pattern we found could come from those street conditions rather than from who lives nearby
+- **What we'd do next** With more time, we use full year of data including weekends, add ridership counts so delays are weighted by how many people they affect, use regression to control for things like route type, stop density, and traffic, and check whether Muni Forward projects actually cut delays on the corridors they targeted
 
 ## Reproducibility
 
-Explain repository structure, dependencies, and how to run the project.
+Everything runs from `main.ipynb` in the project root. It downloads and cleans the 511 transit data, pulls the 2024 ACS data and tract boundaries, builds the stop circles, and then runs `notebooks/combined_dataframe.ipynb` and `notebooks/final_analysis.ipynb`.
+
+To run it yourself:
+
+1. Clone the repo and run `pip install -r requirements.txt`.
+2. Make a `.env` file in the project root with your `API_KEY` (from 511) and `CENSUS_API_KEY`.
+3. Put the raw and processed data from our submission ZIP into the `data/` folder. We left the data off GitHub because it's over 50 MB.
+4. Open `main.ipynb` and click **Kernel → Restart & Run All**. Charts get saved to `visualizations/figures/` and maps to `visualizations/maps/`.
+
+All file paths are relative to the project root. The [README](https://github.com/SNORLAX223/CYPLAN101_Project_G16) shows the full folder layout.
 
 ## AI Disclosure
 
@@ -148,4 +163,10 @@ Used AI to combine the data exploration notebooks into main.ipynb
 
 ## References
 
-Add data sources and references here.
+- 511 SF Bay *Open Data: Historical GTFS Transit Data* (operator RG, March 2025) https://511.org/open-data
+- U.S Census Bureau *American Community Survey 5-Year Estimates, 2024* (Tables B19013, B08201, B08301). https://api.census.gov/data/2024/acs/acs5
+- U.S. Census Bureau. *Cartographic Boundary Files: Census Tracts, 2024*, accessed through the `pygris` Python package
+- SFMTA "Bridging Our Budget Gap to Save Muni" https://www.sfmta.com/bridging-our-budget-gap-save-muni
+- SFMTA "The Bay Area Chooses Transit as Funding Measures Pass" Nov. 4, 2026. https://www.sfmta.com/blog/bay-area-chooses-transit-funding-measures-pass
+- SFMTA "Muni Ridership Continues to Grow with Impressive May Increases" https://www.sfmta.com/blog/muni-ridership-continues-grow-impressive-may-increases
+- SFMTA *Muni Forward* https://www.sfmta.com/projects/muni-forward
