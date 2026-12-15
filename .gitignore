@@ -13,7 +13,7 @@ __pycache__/
 .venv/
 
 # Large downloaded GTFS data
-/data/march_2025_gtfs.zip
+/data/raw/march_2025_gtfs.zip
 /data/raw/march_2025_gtfs/
 
 
