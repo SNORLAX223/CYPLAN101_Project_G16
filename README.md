@@ -1,4 +1,4 @@
-# CY PLAN 101 — Group 16
+# CY PLAN 101 — Group 16 | Track B
 ## San Francisco Muni Reliability Analysis
 
 ### Project Overview
