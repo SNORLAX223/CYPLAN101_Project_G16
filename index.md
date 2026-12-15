@@ -10,30 +10,50 @@ title: Where MUNI Loses Time
 
 ## Introduction
 
-The San Francisco Municipal Railway, or Muni, is the primary public transit system within the city. It operates bus routes, a light rail system, cable car lines, and a street car line. When service runs slower expected, every trip becomes less reliable, and users run the risk of arriving late for school, work, and special events. 
+The San Francisco Municipal Railway, or Muni, is the primary public transit system within the city. It operates bus routes, a light rail system, cable car lines, and a streetcar line. When service runs slower than expected, every trip becomes less reliable, and users run the risk of arriving late for school, work, and special events. 
 
 The people most affected are riders with the fewest alternatives. Individuals without a car cannot easily switch to driving, and workers with a set work schedule cannot afford to be late.
 
-With Muni facing annual deficits of over $300 million, there is real concern of where and how to spend any new revenue, affecting the reliability of certain stops in areas where this reliability affects people's livelihood. This is seen through Muni Forward, wit ha focus on speed, reliability, and safety. The goal is to showcase to Muni service planners and other important figures which specific areas need the most support in increasing reliability. It also points out a possibly equity problem, highlighting whether the longest delays fall in neighborhoods with lower incomes/fewer cars.
+Funding makes the question urgent. As one-time pandemic relief funding ran out, SFMTA faced a budget deficit of $307 million in fiscal year 2026–27 (SFMTA, "Bridging Our Budget Gap to Save Muni"). In November 2026, voters passed two transit revenue measures, Propositions H and RTM, so decisions about where to focus reliability improvements now matter. SFMTA's Muni Forward program, which aims for faster and more reliable service, is one way that money could be used. Our findings are meant to show Muni service planners and other city decision-makers which specific segments and times of day most need support to become more reliable. We also ask a possible equity question: whether the longest delays fall in neighborhoods with lower incomes or fewer cars.
 
-## Research Question
+We find that substantial delays, meaning segments that ran at least one minute slower than scheduled, are most frequent in the PM peak and are more common in areas where more households lack a car, while the link to neighborhood income is weaker. These are patterns across neighborhoods, not proof about individual riders.
+
+### Research Question
 Where does Muni lose time and who is most affected? Which segments of Muni service in San Francisco run slower than scheduled on weekdays in March 2025, how does that vary across four times of day, and are delays larger near transit-dependent neighborhoods (those with lower incomes, fewer cars, or a higher share of transit commuters)?
 
 We study weekday Muni bus and light-rail service in San Francisco during March 2025, using the segment between two consecutive stops as our unit and comparing four times of day. Neighborhood data describe the residents near a stop, not the riders on board, so they show where reliability problems may matter most but not who was affected.
 
-## Scale
-We measured neighborhoods with 2024 census tracts and a 400m circle around each stop, averaging tract values by the share of each tract inside the circle and compared it with March 2025 Muni data. Changing the groups, circle radius, or time cutoffs. With different scales and/or boundaries, the outcome could change which areas look most affected, and the relationship between delay and income could strengthen or weaken.
+### Scale/Boundaries (MAUP)
+We measured neighborhoods with 2024 census tracts and a 400m circle around each stop, averaging tract values by the share of each tract inside the circle and compared it with March 2025 Muni data. Changing the groups, circle radius, or time cutoffs. With different scales and/or boundaries, the outcome could change which areas look most affected, and the relationship between delay and income could strengthen or weaken. Because of this, we treat the equity findings as a pattern rather than exact fact.
+
+Sources
+
+SFMTA. "Bridging Our Budget Gap to Save Muni." sfmta.com/bridging-our-budget-gap-save-muni
+
+SFMTA. "The Bay Area Chooses Transit as Funding Measures Pass." Nov. 4, 2026. sfmta.com/blog/bay-area-chooses-transit-funding-measures-pass
+
+SFMTA. "Muni Ridership Continues to Grow with Impressive May Increases." sfmta.com/blog/muni-ridership-continues-grow-impressive-may-increases
 
 ## Data Sources and Cleaning
 
-### Sources
+### Muni Service and Travel Times
 
-The first data source we use is the 511 SF Bay historical transit feed for March 2025. We use stop_observations.txt, which gives scheduled and observed arrival and departure times for each Muni stop visit, and stops.txt for stop locations. The second is the 2024 American Community Survey (ACS)
-five-year estimates for San Francisco census tracts: median household income, the percentage of households without a vehicle, and the percentage of workers who commute by public transit. Tract boundaries came from pygris.
+Our main source is the 511 SF Bay historical transit feed for March 2025. The primary file is stop_observations.txt for scheduled and observed stop times and stops.txt for stop coordinates.
 
-### Muni cleaning
+Filtering to Muni kept 8,160,083 rows across 70 routes (removing ~55% of the raw feed). Observed arrival/departure times and to_stop_id had no missing entries, while the entire trip_start_time column being entirely empty, from_stop_id at trip orgins (220,269 rows), and 319 rows lacked scheduled arrival and departure times.
 
-We worked with segments, which we define as the period between two consecutive stops on the same trip, where a segment's delay is its observed minus scheduled travel time. We first kept only Muni rows, removing about 55% of the data discussing other operators. We then  removed 28.4% of the data to only include March 2025 weekdays, because weekend service follows different schedules and one month of weekdays keeps conditions comparable.
+We then filtered to March 2025 weekdays (removing ~28.4% of Muni rows), dropped trip_start_time, and removed 41,099 duplicates of (service_date, trip_id, stop_sequence) visits (~0.7%), leaving 5,803,743 rows. After converting times to seconds since midnight and shifting consecutive rows within each trip-day to form segments, we dropped 157,691 rows (~2.7%) missing from_stop_id, obs_seg_s, or sched_seg_s, reflecting the trip-origin stops and the missing schedule timestamps. This leaves us with 5,646,052 candidate segments.
+
+We dropped 2 rows where from_stop_id did not match the prior row's to_stop_id, required positive observed and scheduled segment times (obs_seg_s > 0, sched_seg_s > 0), and excluded extreme deviations (|delay_s| > 1,800 seconds, under 1% of candidate segments). Removing overnight segments outside our four daytime windows—AM peak (6–9 AM), midday (9 AM–3 PM), PM peak (3–7 PM), and evening (7–10 PM)—dropped roughly 13% of segments (748,014 before outlier filtering) and left 4,820,690 clean segments (944,799 AM peak, 1,863,512 midday, 1,272,828 PM peak, and 739,551 evening). Because observed timestamps are complete, missingness is unlikely to reflect GPS dropouts along specific corridors; trimming |delay_s| > 1,800 isolates recurring weekday performance from feed errors and major disruptions, though it slightly compresses both tails and can understate average delay during severe incidents.
+
+### Neighborhood Information
+
+Our second source is the 2024 American Community Survey (ACS) five-year estimates for San Francisco County, covering median household income, total and zero-vehicle households, and total and transit-commuting workers. We converted Census negative sentinel codes to NaN, replaced zero denominators with Nan when computing shares, and flagged top-coded tracts (median_household_income >= 250001).
+
+Using 2024 pygris cartographic boundaries, all 242 mapped tracts matched the ACS table with valid geometries; two unpopulated water tracts (9901 and 9902, with 0 households and 0 workers) had no boundary polygon. All 3,234 unique Muni stops in the cleaned segments matched stops.txt with valid San Francisco coordinates. Weighting intersecting tract counts by each tract's area share inside a 400-meter stop buffer (EPSG:32610) and excluding missing-income tracts from both numerator and denominator yielded 3,232 stops with valid vehicle-free and transit-commute shares and 3,226 with valid avg_median_income:   Zero-household buffers (2 stops): Legion Of Honor (14873, 14874) has 0 estimated households in its buffer, leaving all three measures as NaN.Suppressed tract income (6 stops): Evans Ave & Selby St (14562, 17286), Third Street & Marin St (17353, 17364), and Third St & Marin St (17377, 17378) have ~32.0 estimated households and valid shares (19.3% zero-vehicle, 9.1% transit commute), but NaN income because intersecting Census Tract 9809 (238 households) lacks published median income.
+
+Leaving these 8 stops (under 0.25% of the total) as NaN avoids fabricated values and is unlikely to shift citywide results, though demographic comparisons reflect populated residential catchments rather than parkland or industrial edges, and top-coded tracts (>= $250,001) slightly compress upper-end income dispersion.
+ 
 ## Methods
 
 Add methodology, spatial joins, aggregation, and CRS here.
@@ -117,7 +137,7 @@ Explain repository structure, dependencies, and how to run the project.
 
 ## AI Disclosure
 
-Describe the use of generative AI.
+Used AI to combine the data exploration notebooks into main.ipynb
 
 ## References
 
