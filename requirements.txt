@@ -11,3 +11,5 @@ plotly
 nbformat
 ipykernel
 ipython
+folium
+mapclassify
