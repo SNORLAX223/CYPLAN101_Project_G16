@@ -56,8 +56,15 @@ Leaving these 8 stops (under 0.25% of the total) as NaN avoids fabricated values
  
 ## Methods
 
-Add methodology, spatial joins, aggregation, and CRS here.
+#Unit of analysis. Each observation is one Muni segment, the trip between two consecutive stops, on one weekday trip in March 2025. For each segment we calculated delay as observed travel time minus scheduled travel time (delay_s = obs_seg_s - sched_seg_s). We assigned every segment to one of four time periods based on its departure time: AM peak (6–9 AM), midday (9 AM–3 PM), PM peak (3–7 PM), and evening (7–10 PM).
 
+#Reliability measures. A segment counts as having a substantial delay if it ran at least 60 seconds slower than scheduled. Delay frequency is the share of segment observations that meet this threshold. To check how sensitive our results are to this cutoff, we repeated the analysis at 30 and 120 seconds. We also measured delay severity as the average positive delay, where segments that ran early or on time count as zero.
+
+#Aggregation. We grouped segments by route, direction, from-stop, to-stop, and time period. For each group we calculated the number of observations, the number of service days, the mean and median delay, the 90th-percentile delay, and the counts above each threshold. For maps and neighborhood comparisons, we then aggregated these results to the departure stop (from_stop_id) for each time period.
+
+#Spatial joins and CRS. We projected stops and 2024 census tracts to EPSG:32610 (UTM Zone 10N) so that distances and areas are measured in meters. Around each stop we drew a 400-meter buffer and intersected it with the tracts. Each tract's household and worker counts were weighted by the share of the tract's area that falls inside the buffer. This produced stop-level estimates of median household income, the percent of households without a vehicle, and the percent of workers who commute by transit.
+
+#Group comparisons. We split stops into terciles (Low / Medium / High) by buffer-weighted median household income and, separately, by the share of households without a vehicle. We then compared delay frequency and severity across these groups for each time period. Equity hotspots are stops that fall in both the top quarter of PM-peak delay frequency and the highest tercile of households without a vehicle. These comparisons are descriptive. We did not fit a causal or regression model.
 ## Results and Analysis
 
 ### Temporal Delay Patterns
