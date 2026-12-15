@@ -24,20 +24,22 @@ We measured neighborhoods with 2024 census tracts and a 400m circle around each 
 
 ### Muni Service and Travel Times
 
-Our main source is the 511 SF Bay historical transit feed for March 2025, using stop_observations.txt (scheduled and observed stop times) and stops.txt (coordinates). We did not impute missing values or keep incomplete rows with flags, because imputed times would fabricate the delay outcome itself. We dropped only records outside our scope or missing required fields:
+Our main source is the 511 SF Bay historical transit feed for March 2025, using stop_observations.txt and stops.txt. We did not impute missing values or keep incomplete rows with flags, because imputed times would fabricate the delay outcome itself. We dropped only records outside our scope or missing required fields:
 
-1. **Scope and duplicates:** We removed ~73% of the raw feed, including 748,014 overnight rows, to match our scope of daytime weekday service. This left 5,803,743 unique stop records.
-2. **Consecutive segments:** After converting times to seconds since midnight, we dropped 157,691 rows (~2.7%) missing from_stop_id, obs_seg_s, or sched_seg_s (trip-origin stops with no preceding stop, and rows lacking scheduled timestamps). This left 5,646,052 candidate segments. A segment time cannot be computed without both endpoints.
-3. **Stop-chain mismatches:** We removed 2 rows where from_stop_id did not match the prior row's to_stop_id, since they would blend multi-stop runs into one segment.
-4. **Invalid and extreme times:** We kept only segments with obs_seg_s > 0, sched_seg_s > 0, and |delay_s| <= 1,800 seconds (30 minutes), removing under 1% of candidate segments. Non-positive times are clock or sequence errors, since a vehicle cannot reach the next stop in zero or negative time. The cap focuses on systemic delay rather than one-off disruptions.
+1. ***Scope and duplicates:*** Of 18,153,805 raw rows, we kept Muni records, dropping 9,993,722 rows from other agencies. We then kept March weekdays, dropping 2,315,241 weekend and non-March rows, and removed 41,099 duplicate (service_date, trip_id, stop_sequence) rows. This left 5,803,743 stop records. We then removed 730,061 overnight segments that fell outside the four daytime periods defined in Methods.
 
+2. ***Consecutive segments:*** After converting times to seconds since midnight, we dropped 157,691 rows (~2.7%) missing from_stop_id, obs_seg_s, or sched_seg_s (trip-origin stops with no preceding stop, and rows lacking scheduled timestamps). This left 5,646,052 candidate segments. A segment time cannot be computed without both endpoints.
+
+3. ***Stop-chain mismatches:*** We removed 2 rows where from_stop_id did not match the prior row's to_stop_id, since they would blend multi-stop runs into one segment.
+
+4. ***Invalid, extreme, and overnight segments:*** We kept only segments with obs_seg_s > 0, sched_seg_s > 0, and |delay_s| <= 1,800 seconds (30 minutes), removing 95,299 rows (1.7%). Non-positive times are clock or sequence errors, since a vehicle cannot reach the next stop in zero or negative time, and the cap focuses on systemic delay rather than one-off disruptions. We then kept only groups with at least 30 observations across at least 5 service days. The 209 dropped groups are rarely served segment-periods. The final dataset has 26.6% of the raw rows.
 ### Neighborhood Information
 
 Our second source is the 2024 ACS five-year estimates for San Francisco County (median household income, total and zero-vehicle households, total and transit-commuting workers). We converted Census negative sentinel codes to NaN so they would not deflate income or counts, set zero denominators to NaN so shares are not divided by zero, and flagged top-coded tracts (median_household_income >= 250001) instead of using the "$250,000+" label.
 
 All 242 mapped tracts (2024 pygris boundaries) matched the ACS table. Two unpopulated water tracts (9901, 9902) have no polygon. All 3,234 Muni stops in the cleaned segments matched stops.txt. We averaged tract values by each tract's area share inside a 400 m stop buffer (EPSG:32610), excluding missing-income tracts from both numerator and denominator. This yielded 3,232 stops with valid vehicle-free and transit-commute shares and 3,226 with valid income. The 8 stops (under 0.25%) left as NaN are 2 Legion of Honor stops with zero households in the buffer, and 6 stops whose tract (9809) has no published median income. We left them missing rather than fabricate values.
 
-## Dark Data
+### Dark Data
 
 - *Type 1 (known missing):* Dropped trip-origin and untimed rows, suppressed income in tract 9809, and top-coded incomes. Trip-origin rows are a larger share of short routes, and delay at the start of a route is not measured. Top-coding compresses upper-end income variation.
 - *Type 2 (unknown missing):* Cancelled or unreported trips never enter the feed, and ACS margins of error are not reflected in our tract estimates. Both likely understate unreliability and overstate the precision of the neighborhood measures.
