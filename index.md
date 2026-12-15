@@ -70,7 +70,7 @@ Finally, we split stops into three equal-sized groups (low, medium, high) twice:
 
 ### Temporal Delay Patterns
 
-Substantial delays, defined as segment travel times exceeding scheduled travel times by at least 60 seconds, were most frequent during the PM peak (7.1%) and least frequent during the evening (4.9%). This suggests that MUNI reliability varies throughout the day, potentially reflecting differences in congestion and passenger demand.
+Substantial delays, defined as segment travel times exceeding scheduled travel times by at least 60 seconds, were most frequent during the PM peak (7.1%) and least frequent during the evening (4.9%). This may mean that MUNI reliability varies throughout the day, potentially reflecting differences in congestion and passenger demand.
 
 ![Delay frequency by time period](visualizations/figures/delay_frequency_by_period.png)
 
@@ -86,11 +86,11 @@ Substantial delays, defined as segment travel times exceeding scheduled travel t
 
 ### Household Income
 
-While average segment delays showed no clear relationship with income, substantial delay frequency showed a difference. The lowest-income group experienced substantial delays in 6.30% of observations, compared to 5.62% in the highest-income group. However, delay frequencies nearly converged during the PM peak.
+Average segment delays showed no clear relationship with income but substantial delay frequency showed a difference. The lowest-income group experienced substantial delays in 6.30% of observations, compared to 5.62% in the highest-income group. However, delay frequencies nearly converged during the PM peak.
 
 ![Income and delay frequency](visualizations/figures/income_delay_frequency.png)
 
-*Figure 3. Substantial delay frequency by stop-area income. A line chart illustrates how differences between income groups vary throughout the day.*
+*Figure 3. Substantial delay frequency by stop-area income. A line chart shows how differences between income groups vary throughout the day.*
 
 <iframe src="visualizations/maps/delay_layers_by_period.html"
         width="100%" height="650"
@@ -102,7 +102,7 @@ While average segment delays showed no clear relationship with income, substanti
 
 ### Household Vehicle Access
 
-A more pronounced pattern emerged when examining household vehicle access. Substantial delays occurred 43.2% more frequently in the highest household-without-vehicles group compared to the lowest (7.05% vs. 4.93%). This pattern persisted across all four time periods.
+A more noticeable pattern showed when looking at household vehicle access. Substantial delays occurred 43.2% more frequently in the highest household-without-vehicles group compared to the lowest (7.05% vs. 4.93%). This pattern persisted across all four time periods.
 
 ![Vehicle access and delay frequency](visualizations/figures/vehicle_access_by_period_line.png)
 
@@ -132,7 +132,7 @@ Potential equity hotspots were identified as stops within both the top quarter o
 
 It is interesting to see how these hotspots appear concentrated around Downtown and Market Street, despite extensive transit coverage. Higher transit activity, congestion, and route characteristics may partly explain this pattern though.
 
-Overall, household vehicle access shows a clearer relationship with MUNI delay frequency than neighborhood income. Areas with lower household vehicle access experience more frequent substantial delays across all four time periods, as well as longer average positive delays. However, these disparities diminish when examining more extreme delays. The geographic concentration of potential equity hotspots suggests that transit reliability improvements along Downtown and Market Street corridors may need further investigation. These findings show potential transportation equity concerns but do not establish causation or measure individual riders' experiences.
+Overall, household vehicle access shows a clearer relationship with MUNI delay frequency than neighborhood income. Areas with lower household vehicle access experience more frequent substantial delays across all four time periods, as well as longer average positive delays. These disparities diminish though when examining more extreme delays. The geographic concentration of potential equity hotspots may mean that transit reliability improvements along Downtown and Market Street corridors may need further investigation. These findings show potential transportation equity concerns but do not establish causation or measure individual experiences.
 **Data sources for Figures 1–8:** 511 historical transit data (March 2025 weekdays) and, where applicable, 2024 ACS five-year estimates.
 
 ## Limitations and Future Work
