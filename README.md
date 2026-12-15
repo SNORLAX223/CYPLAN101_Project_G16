@@ -64,32 +64,39 @@ The `.env` file and local data directory are excluded from version control throu
 
 ## 3. Running the Analysis
 
-### Step 1 — Process the Data
+### 3.1 Run the Complete Pipeline
 
-Open [`notebooks/data_pipeline.ipynb`](notebooks/data_pipeline.ipynb) and select **Kernel → Restart & Run All**.
+Open `main.ipynb` in the project root and select **Kernel → Restart & Run All**.
 
-The pipeline executes the following notebooks in order:
+The main notebook serves as the single entry point for the entire project and performs the following steps:
+
+1. Load historical GTFS transit observations.
+2. Clean transit data and calculate stop-to-stop delays.
+3. Retrieve and process Census demographic data.
+4. Construct 400-meter stop catchment areas.
+5. Aggregate transit delay metrics and integrate demographic estimates.
+6. Perform statistical and spatial analyses.
+7. Generate static charts and interactive HTML maps.
+
+### 3.2 Supporting Notebooks
 
 | Notebook | Description |
 |---|---|
-| `data_exploration.ipynb` | Clean and process GTFS transit observations |
-| `census_data_exploration.ipynb` | Process Census demographics and stop catchment areas |
-| `combined_dataframe.ipynb` | Aggregate transit delays and integrate demographic estimates |
+| `data_exploration.ipynb` | Preliminary transit data exploration |
+| `census_data_exploration.ipynb` | Preliminary demographic and catchment analysis |
+| `data_pipeline.ipynb` | Original midterm data processing workflow |
+| `combined_dataframe.ipynb` | Aggregation and integration of transit and demographic data |
+| `final_analysis.ipynb` | Final analysis and visualization generation |
 
-Processed datasets are saved in `data/processed/`.
+The main notebook automatically executes the required analysis notebooks. No supporting notebooks need to be executed manually.
 
-The root-level [`main.ipynb`](main.ipynb) also provides a consolidated workflow for GTFS data cleaning, Census data retrieval, and stop catchment processing.
+### 3.3 Generated Outputs
 
-### Step 2 — Generate Visualizations
+All generated datasets and visualizations are saved using relative paths:
 
-Open [`notebooks/final_analysis.ipynb`](notebooks/final_analysis.ipynb) and select **Kernel → Restart & Run All**.
-
-The notebook produces the charts, maps, and statistical comparisons used in the final analysis.
-
-Generated outputs are saved in:
-
-- [`visualizations/figures/`](visualizations/figures/) — Charts and statistical visualizations
-- [`visualizations/maps/`](visualizations/maps/) — Geographic and interactive maps
+- `data/processed/` — Cleaned and aggregated datasets
+- `visualizations/figures/` — Static charts and statistical visualizations
+- `visualizations/maps/` — Interactive HTML maps
 
 ## 4. Spatial Analysis
 
