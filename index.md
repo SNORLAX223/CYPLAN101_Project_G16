@@ -150,7 +150,7 @@ Our calculations assume households are spread evenly within tracts and omit ACS 
 
 Clone the [project repository](https://github.com/SNORLAX223/CYPLAN101_Project_G16) and run `pip install -r requirements.txt`. Set `CENSUS_API_KEY` in a private `.env` file. Use the supplied 511 files in the folder specified by `GTFS_DIR` in `main.ipynb`, or set `API_KEY` for automatic download.
 
-With internet access, open the root `main.ipynb` and select **Restart & Run All**. It runs `combined_dataframe.ipynb` and `final_analysis.ipynb` in `notebooks/`. Shared functions live in `src/utils.py`. Tables go to `data/processed/` and charts and maps to `visualizations/`.
+With internet access, open the root `main.ipynb` and select **Restart & Run All**. It runs `combined_dataframe.ipynb` and `final_analysis.ipynb` in `notebooks/`. Shared functions live in `analysis/utils.py`. Tables go to `data/processed/` and charts and maps to `visualizations/`.
 
 ## AI disclosure
 
