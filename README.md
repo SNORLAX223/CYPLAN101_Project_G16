@@ -123,15 +123,16 @@ CYPLAN101_Project_G16/
 │   ├── combined_dataframe.ipynb
 │   └── final_analysis.ipynb
 │
-├── src/
+├── analysis/
 │   └── __init__.py
+│   └── utils.py/
 │
 ├── visualizations/
 │   ├── figures/
 │   └── maps/
 │
 ├── data/                       # Local data, excluded from GitHub
-│   ├── march_2025_gtfs/
+│   ├── raw/
 │   └── processed/
 │
 ├── main.ipynb
