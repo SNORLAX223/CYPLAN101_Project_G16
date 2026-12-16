@@ -41,7 +41,7 @@ pip install -r requirements.txt
 Extract the supplied GTFS files into:
 
 ```text
-data/march_2025_gtfs/
+data/raw/march_2025_gtfs/
 ```
 
 ### 2.4 Configure API Keys
@@ -125,7 +125,7 @@ CYPLAN101_Project_G16/
 │
 ├── analysis/
 │   └── __init__.py
-│   └── utils.py/
+│   └── utils.py
 │
 ├── visualizations/
 │   ├── figures/
